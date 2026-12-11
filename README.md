@@ -13,19 +13,20 @@ scoop bucket add Arch https://github.com/liarchgh/ArchBucket
 ## 软件列表
 
 <!-- STATUS:START -->
-> 维护状态于 2026-12-07 检查。
+> 维护状态于 2026-12-11 检查。
 
 | 软件 | 安装命令 | 用途 | 维护状态 |
 | --- | --- | --- | --- |
 | AirtestIDE | `scoop install Arch/AirtestIDE` | 跨平台 UI 自动化测试 IDE（Airtest 官方） | 维护中 |
 | biliup-rs | `scoop install Arch/biliup-rs` | B站命令行投稿（支持多P）与视频下载工具 | 已归档 |
 | ContextMenuManager | `scoop install Arch/ContextMenuManager` | Windows 右键菜单管理程序 | 停滞（2024-08 后无更新） |
+| deepseek-harness-pre | `scoop install Arch/deepseek-harness-pre` | Open-source agent harness developed by DeepSeek AI (desktop preview). | 维护中 |
 | enso-open-source | `scoop install Arch/enso-open-source` | 键盘快捷启动器（Enso Community Edition 增强分支） | 维护中 |
 | fennel | `scoop install Arch/fennel` | 一种 Lisp 方言编程语言，编译为 Lua | 维护中 |
 | foundation-sunshine | `scoop install Arch/foundation-sunshine` | Moonlight 串流服务端（Foundation 分支：HDR10/HDR Vivid、虚拟显示器、独立桌面控制面板） | 维护中（新版 2026.1202 待自动更新） |
 | ghc | `scoop install Arch/ghc` | Haskell 函数式语言编译器与交互环境 | 维护中（新版 9.14.2 待自动更新） |
 | keymousego | `scoop install Arch/keymousego` | 鼠标键盘录制与自动化操作（类似按键精灵） | 维护中 |
-| moonlight-qt | `scoop install Arch/moonlight-qt` | Moonlight 串流客户端（VPlus 分支：额外编解码器与增强特性） | 维护中（新版 6.5.11 待自动更新） |
+| moonlight-qt | `scoop install Arch/moonlight-qt` | Moonlight 串流客户端（VPlus 分支：额外编解码器与增强特性） | 维护中（新版 6.5.12 待自动更新） |
 | pasteex | `scoop install Arch/pasteex` | 把剪贴板内容直接粘贴为文件 | 停滞（2022-03 后无更新） |
 | veracrypt | `scoop install Arch/veracrypt` | 开源磁盘加密软件（挂载需管理员权限，便携模式设置随包保留） | 维护中 |
 | vidupe | `scoop install Arch/vidupe` | 视频查重：按视频内容比对相似/重复，无视格式与压缩 | 维护中 |
