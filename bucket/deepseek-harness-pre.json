@@ -1,0 +1,54 @@
+{
+    "version": "0.2.3-alpha.4",
+    "description": "Open-source agent harness developed by DeepSeek AI (desktop preview).",
+    "homepage": "https://github.com/deepseek-ai/deepseek-harness",
+    "license": "MIT",
+    "notes": [
+        "Tracks the newest dsh-v* release tag, which currently ships on the develop channel; the download path carries the channel, so switch develop to stable when the newest tag lands on the stable channel.",
+        "Upstream keeps only the current build of each channel, so a pinned version stops downloading once a newer build ships.",
+        "The built-in updater is disabled (the url line in resources\\app-update.yml is commented out) so that Scoop owns updates.",
+        "The Start menu shortcut and the dsh shim point at the real version directory instead of the current junction, which otherwise makes the app load duplicate modules."
+    ],
+    "architecture": {
+        "64bit": {
+            "url": "https://download.deepseek.com/dsh-desk/bin/win-x64/develop/deepseek-harness-0.2.3-alpha.4-win-x64.exe#/dl.7z",
+            "hash": "sha512:acf311d13c5d596bb88094b482aa91b929b397f56f4a0ff2e6601bd3d19c0bb3237eee0f1cbd37c96e141824d8365b77d9af2fed17c6f636e2604db5ea1af6ca",
+            "pre_install": [
+                "Expand-7zipArchive \"$dir\\`$PLUGINSDIR\\app-64.7z\" \"$dir\"",
+                "Remove-Item \"$dir\\`$PLUGINSDIR\", \"$dir\\Uninstall*\" -Force -Recurse"
+            ]
+        }
+    },
+    "post_install": [
+        "# Disable built-in update mechanism to prevent conflicts with Scoop's update management",
+        "$yaml = \"$dir\\resources\\app-update.yml\"",
+        "$content = Get-Content -Path $yaml | Foreach-Object {",
+        "    if ($_.StartsWith('url')) { \"$($_.Replace('url', '# url')) # Disabled by Scoop\" } else { $_ }",
+        "}",
+        "Set-Content $yaml -Value $content -Encoding ascii",
+        "# The 'current' junction makes the app load duplicate modules and breaks settings saves; start from the real version dir",
+        "startmenu_shortcut \"$original_dir\\DeepSeek Harness.exe\" 'DeepSeek Harness (Preview)' $null $null $global",
+        "shim \"$original_dir\\resources\\runtime\\cli\\bin\\dsh.cmd\" $global 'dsh'"
+    ],
+    "post_uninstall": [
+        "# Remove shortcut and shim",
+        "rm_shim 'dsh' \"$(shimdir $global)\" $app",
+        "Write-Host \"Removing shortcut $(friendly_path \"$(shortcut_folder $global)\\DeepSeek Harness (Preview).lnk\")\"",
+        "Remove-Item \"$(shortcut_folder $global)\\DeepSeek Harness (Preview).lnk\" -Force -ErrorAction SilentlyContinue"
+    ],
+    "checkver": {
+        "url": "https://api.github.com/repos/deepseek-ai/deepseek-harness/releases",
+        "regex": "\"tag_name\"\\s*:\\s*\"(?:dsh-)?v([\\w.-]+)\""
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://download.deepseek.com/dsh-desk/bin/win-x64/develop/deepseek-harness-$version-win-x64.exe#/dl.7z"
+            }
+        },
+        "hash": {
+            "url": "https://download.deepseek.com/dsh-desk/feeds/win-x64/develop.yml",
+            "regex": "(?s)sha512:.*?$base64"
+        }
+    }
+}
