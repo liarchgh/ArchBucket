@@ -13,14 +13,14 @@ scoop bucket add Arch https://github.com/liarchgh/ArchBucket
 ## 软件列表
 
 <!-- STATUS:START -->
-> 维护状态于 2026-12-11 检查。
+> 维护状态于 2026-12-14 检查。
 
 | 软件 | 安装命令 | 用途 | 维护状态 |
 | --- | --- | --- | --- |
 | AirtestIDE | `scoop install Arch/AirtestIDE` | 跨平台 UI 自动化测试 IDE（Airtest 官方） | 维护中 |
 | biliup-rs | `scoop install Arch/biliup-rs` | B站命令行投稿（支持多P）与视频下载工具 | 已归档 |
 | ContextMenuManager | `scoop install Arch/ContextMenuManager` | Windows 右键菜单管理程序 | 停滞（2024-08 后无更新） |
-| deepseek-harness-pre | `scoop install Arch/deepseek-harness-pre` | Open-source agent harness developed by DeepSeek AI (desktop preview). | 维护中 |
+| deepseek-harness-pre | `scoop install Arch/deepseek-harness-pre` | Open-source agent harness developed by DeepSeek AI (desktop preview). | 维护中（新版 0.3.0-rc.2 待自动更新） |
 | enso-open-source | `scoop install Arch/enso-open-source` | 键盘快捷启动器（Enso Community Edition 增强分支） | 维护中 |
 | fennel | `scoop install Arch/fennel` | 一种 Lisp 方言编程语言，编译为 Lua | 维护中 |
 | foundation-sunshine | `scoop install Arch/foundation-sunshine` | Moonlight 串流服务端（Foundation 分支：HDR10/HDR Vivid、虚拟显示器、独立桌面控制面板） | 维护中（新版 2026.1202 待自动更新） |
